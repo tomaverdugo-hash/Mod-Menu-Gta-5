@@ -1,0 +1,127 @@
+import os
+os.system ("Cls")
+
+videojuegos = {
+    "GW001": ["Minecraft", "aventura", "switch", "Notch", "e", False],
+    "GW002": ["Night Circuit", "carreras", "pc", "TurboLab", "t", True],
+    "GW003": ["Zero Point", "shooter", "ps5", "Vertex", "m", False],
+    "GW004": ["Farm Valley", "simulacion", "switch", "SunnyBit", "e", True]
+}
+
+inventario = {
+    "GW001": [42990, 5],
+    "GW002": [18990, 12],
+    "GW003": [55990, 0],
+    "GW004": [25990, 7]
+}
+
+
+    
+def agregar():
+    print("\n=== ¡Agrega tu juego favorito! ===")
+    codigo = input("Ingresa el codigo (ej. GW005): ").strip().upper()
+
+    if codigo in videojuegos:
+        print("Ese codigo ya existe.")
+        return
+
+    nombre = input("Ingresa el nombre: ").strip()
+    tipo = input("¿Cual tipo de juego es?: ").strip().lower()
+    plataforma = input("Ingresa la plataforma (ej. pc, switch, ps5): ").strip().lower()
+    creador = input("Ingresa el creador/dueño: ").strip()
+    clasificacion = input("Ingresa la clasificacion (ej. e, t, m): ").strip().lower()
+    multijugador = input("¿Tiene multijugador? (s/n): ").strip().lower() == "s"
+
+    precio = int(input("Ingresa el precio: "))
+    stock = int(input("Ingresa el stock: "))
+
+    videojuegos[codigo] = [nombre, tipo, plataforma, creador, clasificacion, multijugador]
+    inventario[codigo] = [precio, stock]
+    print(f"Juego '{nombre}' ({codigo}) agregado con exito.")
+
+def mostrar():
+    print("=== Lista de Videojuegos ===")
+    if not videojuegos:
+        print("No hay videojuegos registrados.")
+        return
+
+    for codigo in videojuegos:
+        datos = videojuegos[codigo]
+        nombre = datos[0]
+        tipo = datos[1]
+        plataforma = datos[2]
+        creador = datos[3]
+        clasificacion = datos[4]
+        multijugador = datos[5]
+
+        precio = inventario[codigo][0]
+        stock = inventario[codigo][1]
+        multi_texto = "Sí" if multijugador else "No"
+
+        print("====================================================================================")
+        print(f"Código: {codigo} | Nombre: {nombre}")
+        print(f"  Tipo: {tipo.capitalize()} | Plataforma: {plataforma.upper()} | Creador: {creador}")
+        print(f"  Clasificación: {clasificacion.upper()} | Multijugador: {multi_texto}")
+        print(f"  Precio: ${precio} | Stock: {stock} unidades")
+        print("====================================================================================")
+    
+def actualizar_precio():
+    print("\n=== Actualizar Precio ===")
+    codigo = input("Ingresa el codigo del juego (ej. GW001): ").strip().upper()
+
+    if codigo not in inventario:
+        print("Ese codigo no existe en el inventario.")
+        return
+
+    nombre = videojuegos[codigo][0]
+    precio_actual = inventario[codigo][0]
+    print(f"Juego seleccionado: {nombre} | Precio actual: ${precio_actual}")
+
+    nuevo_precio = int(input("Ingresa el nuevo precio: "))
+    if nuevo_precio < 0:
+        print("El precio no puede ser negativo.")
+        return
+
+    inventario[codigo][0] = nuevo_precio
+    print(f"Precio de '{nombre}' actualizado con exito a ${nuevo_precio}.")
+
+def eliminar():
+    print("\n=== Eliminar Videojuego ===")
+    codigo = input("Ingresa el codigo del juego a eliminar (ej. GW001): ").strip().upper()
+
+    if codigo not in videojuegos:
+        print("Ese codigo no existe.")
+        return
+
+    nombre = videojuegos[codigo][0]
+    confirmar = input(f"¿Seguro que deseas eliminar '{nombre}' ({codigo})? (s/n): ").strip().lower()
+
+    if confirmar == "s":
+        del videojuegos[codigo]
+        del inventario[codigo]
+        print(f"Videojuego '{nombre}' eliminado con exito.")
+    else:
+        print("Eliminacion cancelada.")
+
+
+while True:
+    print ("==== Menu Video Juegos ====")
+    print ("1. Agregar")
+    print ("2. Lista de juegos")
+    print ("3. Actualizar Stock/Precio")
+    print ("4. Eliminar Juego")
+    print ("5. Salir.")
+
+    opcion = int(input("Ingrese una opcion: "))
+        
+    if opcion == 1:
+         agregar()
+    elif opcion == 2:
+        mostrar()
+    elif opcion == 3:
+        actualizar_precio()
+    elif opcion == 4:
+        eliminar()
+    elif opcion == 5:
+        print("!Gracias por usar este servicio!")
+        break
