@@ -1,1 +1,105 @@
+# productos = {modelo: [marca, pantalla, RAM, disco, GB de DD, procesador, video], ...}
+productos = {
+    '8475HD': ['HP', 15.6, '8GB', 'DD', '1T', 'Intel Core i5', 'Nvidia GTX1050'],
+    '2175HD': ['lenovo', 14, '4GB', 'SSD', '512GB', 'Intel Core i5', 'Nvidia GTX1050'],
+    'JjfFHD': ['Asus', 14, '16GB', 'SSD', '256GB', 'Intel Core i7', 'Nvidia RTX2080Ti'],
+    'fgdxFHD': ['HP', 15.6, '8GB', 'DD', '1T', 'Intel Core i3', 'integrada'],
+    'GF75HD': ['Asus', 15.6, '8GB', 'DD', '1T', 'Intel Core i7', 'Nvidia GTX1050'],
+    '123FHD': ['lenovo', 14, '6GB', 'DD', '1T', 'AMD Ryzen 5', 'integrada'],
+    '342FHD': ['lenovo', 15.6, '8GB', 'DD', '1T', 'AMD Ryzen 7', 'Nvidia GTX1050'],
+    'UWU131HD': ['Dell', 15.6, '8GB', 'DD', '1T', 'AMD Ryzen 3', 'Nvidia GTX1050'],
+}
+
+# stock = {modelo: [precio, stock], ...}
+stock = {
+    '8475HD': [387990, 10],
+    '2175HD': [327990, 4],
+    'JjfFHD': [424990, 1],
+    'fgdxFHD': [664990, 21],
+    '123FHD': [290890, 32],
+    '342FHD': [444990, 7],
+    'GF75HD': [749990, 2],
+    'UWU131HD': [349990, 1],
+    'FS1230HD': [249990, 0],
+}
+
+p_minimo = 0
+p_max = 0
+
+print(''' *** MENU PRINCIPAL *** 
+ 1. Stock marca. 
+ 2. Búsqueda por precio. 
+ 3. Actualizar precio. 
+ 4. Salir.
+ ''')
+
+while True:
+    try:
+        opcion = int(input("Ingrese una opcion (1-4): "))
+    except ValueError:
+        print("Opcion no valida, ingrese una opcion correcta")
+        continue
+
+    if opcion < 1 or opcion > 4:
+        print("Opcion no valida, ingrese una opcion correcta")
+        continue
+
+    if opcion == 1:
+        marca_buscar = input("Ingrese marca a buscar: ").strip().lower()
+        total_stock = 0
+        encontrado = False
+        for modelo in productos:
+            if productos[modelo][0].strip().lower() == marca_buscar:
+                encontrado = True
+                if modelo in stock:
+                    total_stock += stock[modelo][1]
+        if encontrado:
+            print(f"El stock es de: {total_stock}")
+        else:
+            print("No se encontraron productos de esa marca.")
+
+    elif opcion == 2:
+        try:
+            p_minimo = int(input("Ingrese el precio minimo: "))
+            p_max = int(input("Ingrese precio maximo: "))
+        except ValueError:
+            print("Debe ingresar numeros enteros validos.")
+            continue
+
+        if p_minimo > p_max:
+            print("El precio minimo no puede ser mayor que el precio maximo.")
+            continue
+
+        resultados = []
+        for modelo, datos_stock in stock.items():
+            precio = datos_stock[0]
+            cantidad = datos_stock[1]
+            if p_minimo <= precio <= p_max and cantidad > 0:
+                if modelo in productos:
+                    resultados.append(f"{productos[modelo][0]}--{modelo}")
+                else:
+                    resultados.append(modelo)
+
+        if resultados:
+            resultados.sort()
+            print("Los notebooks entre los precios consultados son:", resultados)
+        else:
+            print("No hay notebooks en ese rango de precios.")
+
+    elif opcion == 3:
+        modelo_actualizar = input("Ingrese modelo a actualizar: ").strip()
+        if modelo_actualizar in stock:
+            try:
+                nuevo_precio = int(input("Ingrese precio nuevo: "))
+            except ValueError:
+                print("Debe ingresar un precio entero valido.")
+                continue
+            stock[modelo_actualizar][0] = nuevo_precio
+            print("Precio actualizado!!")
+        else:
+            print("El modelo no existe!!")
+
+    elif opcion == 4:
+        print("Programa finalizado.")
+        break
 
